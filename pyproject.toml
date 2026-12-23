@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-output-cache"
+version = "0.1.0"
+description = "Cache async function results as JSON and restore their annotated types with Pydantic."
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["pydantic", "cache", "asyncio", "redis", "decorator"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Framework :: Pydantic :: 2",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["pydantic>=2,<3"]
+
+[project.optional-dependencies]
+redis = ["redis>=5"]
+
+[project.urls]
+Repository = "https://github.com/Cream-Crusher/PydanticOutputCache"
+Issues = "https://github.com/Cream-Crusher/PydanticOutputCache/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_output_cache"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/pydantic_output_cache", "/tests", "/README.md", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,33 @@
+name: Check package
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and check distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Test installed wheel without Redis
+        run: |
+          python -m pip install dist/*.whl
+          python -I -m unittest discover -s tests -p test_cache.py
+      - name: Test with Redis client
+        run: |
+          wheel=$(echo dist/*.whl)
+          python -m pip install "${wheel}[redis]"
+          python -m pip check
+          python -I -m unittest discover -s tests
